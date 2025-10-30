@@ -4,8 +4,9 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Random;
 
-public class Generator {
+public class Generator implements IGenerator {
 
+    @Override
     public Object generateValueOfType(Class<?> clazz) throws InvocationTargetException, InstantiationException, IllegalAccessException {
         Constructor<?>[] constructors = clazz.getDeclaredConstructors();
 
@@ -13,6 +14,4 @@ public class Generator {
         Constructor<?> randomConstructor = constructors[randomConstructorIndex];
         return randomConstructor.newInstance(111);
     }
-
-
 }
